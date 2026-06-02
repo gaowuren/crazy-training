@@ -29,10 +29,12 @@
 </template>
 
 <script setup>
-import {onMounted, ref} from "vue";
+import {onMounted, ref, watch} from "vue";
+import {useRoute} from "vue-router";
 import {ElMessage, ElMessageBox} from "element-plus";
 import {deleteWorkout, getWorkoutDetail, getWorkoutHistory} from "../api/workout";
 
+const route = useRoute();
 const list = ref([]);
 const detail = ref(null);
 const detailVisible = ref(false);
@@ -63,5 +65,14 @@ async function remove(id) {
   }
 }
 
-onMounted(loadData);
+onMounted(async () => {
+  await loadData();
+  if (route.query.id) {
+    await showDetail(Number(route.query.id));
+  }
+});
+
+watch(() => route.query.id, async (id) => {
+  if (id) await showDetail(Number(id));
+});
 </script>

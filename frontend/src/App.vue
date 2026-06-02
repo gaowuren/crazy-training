@@ -6,6 +6,8 @@
         <el-menu-item index="/">首页</el-menu-item>
         <el-menu-item index="/add">新增训练</el-menu-item>
         <el-menu-item index="/history">历史记录</el-menu-item>
+        <el-menu-item index="/stats">数据统计</el-menu-item>
+        <el-menu-item index="/exercises">动作库</el-menu-item>
         <el-menu-item index="/nutrition">热量计算</el-menu-item>
         <el-menu-item index="/fat-loss">减脂菜单</el-menu-item>
       </el-menu>

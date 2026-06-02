@@ -13,4 +13,5 @@ public class ExercisePreset {
     private String bodyPartCode;
     private String actionName;
     private Integer sort;
+    private Integer isBuiltin;
 }

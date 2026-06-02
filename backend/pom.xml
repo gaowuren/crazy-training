@@ -12,7 +12,7 @@
 
     <groupId>com.example</groupId>
     <artifactId>crazy-training-backend</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <name>crazy-training-backend</name>
     <description>疯狂训练 - 开源健身训练记录系统后端</description>
 
