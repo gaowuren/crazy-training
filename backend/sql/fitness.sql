@@ -1,6 +1,8 @@
 CREATE DATABASE IF NOT EXISTS fitness DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE fitness;
 
+SET NAMES utf8mb4;
+
 DROP TABLE IF EXISTS workout_template_item;
 DROP TABLE IF EXISTS workout_template;
 DROP TABLE IF EXISTS workout_item;

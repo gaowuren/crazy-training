@@ -139,10 +139,10 @@
 
 ### 1. 初始化数据库
 
-在 MySQL 中执行：
+在 MySQL 中执行（请指定 `utf8mb4`，避免中文乱码）：
 
 ```bash
-mysql -u root -p < backend/sql/fitness.sql
+mysql -h127.0.0.1 -uroot -p --default-character-set=utf8mb4 < backend/sql/fitness.sql
 ```
 
 脚本会创建 `fitness` 库，并初始化部位表、动作预设表、训练记录表。
@@ -193,7 +193,7 @@ docker compose up --build
 已有 v1.0 数据库升级：
 
 ```bash
-mysql -u root -p fitness < backend/sql/v1.1_migration.sql
+mysql -h127.0.0.1 -uroot -p --default-character-set=utf8mb4 fitness < backend/sql/v1.1_migration.sql
 ```
 
 ---

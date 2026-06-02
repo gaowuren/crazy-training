@@ -1,5 +1,7 @@
 USE fitness;
 
+SET NAMES utf8mb4;
+
 -- 若列已存在会报错，可忽略后继续执行后续语句
 ALTER TABLE exercise_preset ADD COLUMN is_builtin TINYINT NOT NULL DEFAULT 0 AFTER sort;
 UPDATE exercise_preset SET is_builtin = 1;
@@ -23,10 +25,11 @@ CREATE TABLE IF NOT EXISTS workout_template_item
     CONSTRAINT fk_template_id FOREIGN KEY (template_id) REFERENCES workout_template (id) ON DELETE CASCADE
 );
 
-INSERT IGNORE INTO workout_template (code, name, sort)
+INSERT INTO workout_template (code, name, sort)
 VALUES ('push', '推日', 1),
        ('pull', '拉日', 2),
-       ('legs', '腿日', 3);
+       ('legs', '腿日', 3)
+ON DUPLICATE KEY UPDATE name = VALUES(name), sort = VALUES(sort);
 
 DELETE ti FROM workout_template_item ti
 INNER JOIN workout_template t ON ti.template_id = t.id
