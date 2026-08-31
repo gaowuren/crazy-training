@@ -11,7 +11,8 @@ Thumbs.db
 
 # Backend
 backend/target/
-backend/.mvn/wrapper/maven-wrapper.jar
+backend/*/target/
+**/target/
 
 # Frontend
 frontend/node_modules/
@@ -21,6 +22,7 @@ frontend/.vite/
 # Logs
 *.log
 npm-debug.log*
+/tmp/crazy-logs/
 
 # Env
 .env

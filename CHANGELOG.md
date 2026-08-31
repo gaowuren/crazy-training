@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-08-30
+
+### Added
+
+- Spring Cloud 微服务拆分：gateway / auth / exercise / workout / nutrition
+- Nacos 服务注册发现、Spring Cloud Gateway、OpenFeign
+- JWT 登录注册（Redis 缓存登录态），训练数据按 `userId` 隔离
+- 前端登录 / 注册页与路由守卫
+- `docker-compose.infra.yml`（仅 MySQL + Redis + Nacos）
+- 多库初始化脚本 `backend/sql/init-microservices.sql`
+
+### Changed
+
+- 后端由单体改为 Maven 多模块父工程（v2.0.0）
+- 前端 API 基址改为网关 `/api` 前缀
+- Docker Compose 编排全部微服务
+- **热量计算**：由 `体重×24` 改为 **Mifflin-St Jeor BMR + TDEE**；API 新增必填参数 `height`、`age`、`gender`；可选 `activityLevel`（默认 moderate）；响应新增 `tdee`
+
 ## [1.1.0] - 2026-05-22
 
 ### Added
